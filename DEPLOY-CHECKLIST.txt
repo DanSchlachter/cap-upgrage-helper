@@ -1,0 +1,166 @@
+╔══════════════════════════════════════════════════════════════╗
+║          CLOUD FOUNDRY DEPLOYMENT CHECKLIST                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+📋 PRE-DEPLOYMENT CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ CF CLI installed? Check with: cf --version
+☐ Have CF credentials ready (username/password or SSO)
+☐ Know your API endpoint (e.g., api.cf.eu10.hana.ondemand.com)
+☐ Know your Org and Space names
+☐ Reviewed manifest.yml settings?
+☐ Decided on custom route or random route?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 DEPLOYMENT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Login to Cloud Foundry
+┌────────────────────────────────────────────────────────────┐
+│ cf login -a https://api.cf.eu10.hana.ondemand.com         │
+│                                                             │
+│ Or with SSO:                                               │
+│ cf login -a https://api.cf.eu10.hana.ondemand.com --sso   │
+└────────────────────────────────────────────────────────────┘
+
+STEP 2: Target Your Org and Space
+┌────────────────────────────────────────────────────────────┐
+│ cf target -o <your-org> -s <your-space>                   │
+└────────────────────────────────────────────────────────────┘
+
+STEP 3: Deploy the Application
+┌────────────────────────────────────────────────────────────┐
+│ cd /Users/D053371/SAPDevelop/upgradeTool                  │
+│ cf push                                                     │
+└────────────────────────────────────────────────────────────┘
+
+STEP 4: Get Your Application URL
+┌────────────────────────────────────────────────────────────┐
+│ cf apps                                                     │
+└────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ POST-DEPLOYMENT VERIFICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ App shows as "started" in cf apps?
+☐ Health check passed?
+☐ Can access the app URL in browser?
+☐ Main page loads correctly?
+☐ Search functionality works?
+☐ Export button works?
+☐ Checkboxes persist?
+☐ All migrations visible?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 TESTING COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Check app status
+cf app cap-migration-guide
+
+# View recent logs
+cf logs cap-migration-guide --recent
+
+# Test health endpoint
+curl https://<your-app-url>/health
+
+# Stream live logs
+cf logs cap-migration-guide
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 FILES MODIFIED FOR CF
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ server.js          - Dynamic PORT, health endpoint
+✓ manifest.yml       - CF deployment config
+✓ .cfignore          - Exclude unnecessary files
+✓ .npmrc             - NPM build optimization
+
+📚 DOCUMENTATION CREATED
+✓ CF-DEPLOYMENT.md   - Detailed deployment guide
+✓ READY-TO-DEPLOY.md - Quick reference
+✓ DEPLOY-CHECKLIST.txt - This file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆘 IF SOMETHING GOES WRONG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+App won't start?
+└─→ cf logs cap-migration-guide --recent
+
+Health check failing?
+└─→ Check if /health endpoint works locally first
+└─→ cf ssh cap-migration-guide -c "curl localhost:$PORT/health"
+
+Can't access the app?
+└─→ cf routes (check if route is mapped)
+└─→ cf app cap-migration-guide (check status)
+
+Need to restart?
+└─→ cf restart cap-migration-guide
+
+Need to rebuild?
+└─→ cf restage cap-migration-guide
+
+Complete failure?
+└─→ cf delete cap-migration-guide -f
+└─→ cf push
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 COMMON ISSUES & SOLUTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ISSUE: "No org targeted"
+FIX:   cf target -o <org> -s <space>
+
+ISSUE: "Not authenticated"
+FIX:   cf login
+
+ISSUE: "Insufficient resources"
+FIX:   Reduce memory in manifest.yml to 128M
+
+ISSUE: "Route already in use"
+FIX:   Use random-route: true in manifest.yml
+       Or choose different route name
+
+ISSUE: "App failed health check"
+FIX:   Check /health endpoint exists
+       Verify PORT is read from environment
+       Check server.js has health endpoint code
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 EXPECTED DEPLOYMENT TIME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Uploading files:    30-60 seconds
+Installing deps:    30-60 seconds
+Starting app:       10-20 seconds
+Health check:       10-15 seconds
+────────────────────────────────
+TOTAL:             ~2-3 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ YOU'RE ALL SET!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The application is ready to deploy to Cloud Foundry.
+All necessary files have been created and configured.
+
+Just run:
+    cf login
+    cf target -o <org> -s <space>
+    cf push
+
+Good luck! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

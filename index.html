@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAP Migration Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SAP Cloud Application Programming Model</h1>
+            <h2>Migration Guide</h2>
+            <p class="subtitle">Find the changes and migration steps required when upgrading between CAP versions</p>
+        </header>
+
+        <main>
+            <section class="version-selector">
+                <div class="selector-group">
+                    <div class="selector-item">
+                        <label for="sourceVersion">Source Version</label>
+                        <select id="sourceVersion" class="version-dropdown">
+                            <option value="">Select version...</option>
+                        </select>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="selector-item">
+                        <label for="targetVersion">Target Version</label>
+                        <select id="targetVersion" class="version-dropdown">
+                            <option value="">Select version...</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="showMigrations" class="btn-primary">Show Migration Steps</button>
+            </section>
+
+            <section id="results" class="results" style="display: none;">
+                <div class="results-header">
+                    <div class="header-left">
+                        <h3>Migration Steps</h3>
+                        <div class="search-container">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Search migrations...">
+                            <button id="clearSearch" class="clear-search" style="display: none;">×</button>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="Breaking Change">Breaking Changes</button>
+                            <button class="filter-btn" data-filter="Requirement">Requirements</button>
+                            <button class="filter-btn" data-filter="Enhancement">Enhancements</button>
+                        </div>
+                        <button id="exportBtn" class="btn-export">Export Checklist</button>
+                    </div>
+                </div>
+                <div id="migrationList" class="migration-list">
+                    <!-- Migration items will be inserted here -->
+                </div>
+                <div id="noResults" class="no-results" style="display: none;">
+                    <p>No migration steps found for the selected versions.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Data sourced from <a href="https://cap.cloud.sap/docs/releases/" target="_blank">CAP Release Notes</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

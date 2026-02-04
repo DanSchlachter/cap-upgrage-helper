@@ -1,0 +1,19 @@
+{
+  "name": "cap-migration-guide",
+  "version": "1.0.0",
+  "description": "Web-based tool to help developers navigate migrations between different versions of SAP Cloud Application Programming Model (CAP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "SAP",
+    "CAP",
+    "migration",
+    "guide",
+    "upgrade"
+  ],
+  "author": "",
+  "license": "ISC"
+}
